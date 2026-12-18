@@ -29,7 +29,7 @@ $get_mobile_image = get_field('mobile_feature_image');
 if (have_posts()):
     while (have_posts()):
         the_post();
-        $is_arabic    = preg_match('/[\x{0600}-\x{06FF}]/u', get_the_title());
+        $is_arabic    = ('ar' === polyblog_post_lang(get_the_ID()));
         $content_dir   = $is_arabic ? 'rtl' : 'ltr';
         $content_align = $is_arabic ? 'text-right' : 'text-left';
         $content_font  = $is_arabic ? 'ar-bold' : 'en-bold';
@@ -126,12 +126,13 @@ if (have_posts()):
     <div class="row py-2 single-article-header-desktop">
         <div class="col-4 col-sm-3 category-buttons">
             <?php
-                    if ($languages) {
+                    // Show the AR/EN switch only when the article really exists in both languages.
+                    if (count($languages) > 1) {
                         foreach ($languages as $lang) {
-                            $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                            $translated_id = $lang['translated_id'];
                             if ($translated_id) {
                     ?>
-            <a href="<?php echo $lang['url']; ?>" class="<?php echo $lang['code'] == 'ar' ? 'arabic' : 'english'; ?>">
+            <a href="<?php echo esc_url($lang['url']); ?>" hreflang="<?php echo esc_attr($lang['code']); ?>" class="<?php echo $lang['code'] == 'ar' ? 'arabic' : 'english'; ?>"<?php echo $lang['active'] ? ' aria-current="page"' : ''; ?>>
                 <?php echo esc_html($lang['code'] == 'ar' ? 'عربي' : 'ENGLISH'); ?>
             </a>
             <?php
@@ -140,7 +141,7 @@ if (have_posts()):
                     }
                     ?>
             <?php
-                    echo '<p class="published-date">' . get_the_date('d/m/Y') . '</p>';
+                    echo '<p class="published-date"><time datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(get_the_date('d/m/Y')) . '</time></p>';
                     ?>
         </div>
         <div class="col-8 col-sm-9">
@@ -180,7 +181,7 @@ if (have_posts()):
                 </div>
                 <div class="col-2">
                     <img class="author-image" src="<?php echo get_the_post_thumbnail_url($author_post_id); ?>"
-                        alt="<?php echo $author_title ?>" />
+                        alt="<?php echo esc_attr($author_name); ?>" />
                 </div>
             </div>
         </div>
@@ -188,12 +189,13 @@ if (have_posts()):
     <div class="row py-2 single-article-header-mobile">
         <div class="col category-buttons">
             <?php
-                    if ($languages) {
+                    // Show the AR/EN switch only when the article really exists in both languages.
+                    if (count($languages) > 1) {
                         foreach ($languages as $lang) {
-                            $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                            $translated_id = $lang['translated_id'];
                             if ($translated_id) {
                     ?>
-            <a href="<?php echo $lang['url']; ?>" class="<?php echo $lang['code'] == 'ar' ? 'arabic' : 'english'; ?>">
+            <a href="<?php echo esc_url($lang['url']); ?>" hreflang="<?php echo esc_attr($lang['code']); ?>" class="<?php echo $lang['code'] == 'ar' ? 'arabic' : 'english'; ?>"<?php echo $lang['active'] ? ' aria-current="page"' : ''; ?>>
                 <?php echo esc_html($lang['code'] == 'ar' ? 'ع' : 'EN'); ?>
             </a>
             <?php
@@ -204,7 +206,7 @@ if (have_posts()):
         </div>
         <div class="col published-date">
             <?php
-                    echo '<p>' . get_the_date('d/m/Y') . '</p>';
+                    echo '<p><time datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(get_the_date('d/m/Y')) . '</time></p>';
                     ?>
         </div>
     </div>
@@ -214,7 +216,7 @@ if (have_posts()):
     <div class="row py-2 author-tags-container-mobile">
         <div class="col">
             <img class="author-image" src="<?php echo get_the_post_thumbnail_url($author_post_id); ?>"
-                alt="<?php echo $author_title ?>" />
+                alt="<?php echo esc_attr($author_name); ?>" />
         </div>
         <div class="col author-info-container">
             <a href="<?php echo $author_link; ?>">
@@ -321,10 +323,43 @@ if (have_posts()):
     <div class="row py-4 white-divider">
         <div class="col"></div>
     </div>
+    <?php
+    $related_ids = polyblog_related_posts(get_the_ID(), 3);
+    if ($related_ids) { ?>
+    <section class="row py-4 related-articles" dir="<?php echo $content_dir; ?>" aria-labelledby="related-articles-title">
+        <div class="col px-lg-5 px-2">
+            <h2 id="related-articles-title" class="related-articles-title <?php echo $content_align . ' ' . $content_font; ?>">
+                <?php echo $is_arabic ? 'مقالات ذات صلة' : 'Related articles'; ?></h2>
+            <div class="row">
+                <?php foreach ($related_ids as $related_id) {
+                    $related_image = function_exists('get_field') ? get_field('article_thumbnail', $related_id) : '';
+                    if (!$related_image) {
+                        $related_image = get_the_post_thumbnail_url($related_id, 'medium_large');
+                    }
+                ?>
+                <div class="col-md-4 col-12 my-2">
+                    <a class="related-article-card <?php echo $content_align; ?>"
+                        href="<?php echo esc_url(polyblog_version_url($related_id)); ?>">
+                        <?php if ($related_image) { ?>
+                        <img src="<?php echo esc_url($related_image); ?>" alt="" loading="lazy">
+                        <?php } ?>
+                        <h3 class="related-article-title"><?php echo esc_html(get_the_title($related_id)); ?></h3>
+                        <time datetime="<?php echo esc_attr(get_the_date('c', $related_id)); ?>"><?php echo esc_html(get_the_date('d/m/Y', $related_id)); ?></time>
+                    </a>
+                </div>
+                <?php } ?>
+            </div>
+        </div>
+    </section>
+    <div class="row py-4 white-divider">
+        <div class="col"></div>
+    </div>
+    <?php } ?>
     <div class="row publish-with-us-img">
         <div class="col">
             <a href="http://polybloglb.com/#contact-us-section"><img class="py-5"
-                    src="https://polybloglb.com/wp-content/uploads/2026/06/publish-with-us.jpg.jpeg" /></a>
+                    src="https://polybloglb.com/wp-content/uploads/2026/06/publish-with-us.jpg.jpeg"
+                    alt="Publish with Polyblog | انشر/ي مع بوليبلوغ" loading="lazy" /></a>
         </div>
     </div>
     <div class="row py-4 white-divider">

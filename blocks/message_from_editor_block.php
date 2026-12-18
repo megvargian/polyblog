@@ -6,7 +6,7 @@
 $message_from_deitor_fields = get_fields();
 ?>
 <section class="message-for-editor-section">
-    <img class="w-100 d-lg-block d-none" src="<?php echo $message_from_deitor_fields['main_image']; ?>" alt="message_from_directo_bannerr">
+    <img class="w-100 d-lg-block d-none" src="<?php echo esc_url($message_from_deitor_fields['main_image']); ?>" alt="<?php echo esc_attr(polyblog_image_alt($message_from_deitor_fields['main_image'], 'A message from the editor | رسالة من رئيس التحرير')); ?>" loading="lazy">
     <div class="container-fluid py-4 px-5">
         <div class="row justify-content-between d-flex d-lg-none">
             <div class="col d-flex justify-content-start align-items-center">
@@ -23,32 +23,24 @@ $message_from_deitor_fields = get_fields();
                 <h4 class="en-bold">A Message from <br> the editor</h4>
             </div>
         </div>
-        <div class="row d-none d-lg-flex">
-            <div class="col justify-content-center align-items-center d-lg-flex d-none">
-               <p class="en">
+        <?php
+        // One copy of each text: desktop shows EN | photo | AR, mobile shows the
+        // selected language (Arabic first) next to the photo.
+        $editor_photo_alt = polyblog_image_alt($message_from_deitor_fields['middle_profile_image'], 'The editor | رئيس التحرير');
+        ?>
+        <div class="row">
+            <div class="col-lg col-md-9 col-7 order-1 justify-content-center align-items-center d-flex message-editor-text-col message-editor-hide-mobile" data-lang="en">
+               <p class="en" lang="en">
                     <?php echo $message_from_deitor_fields['en_text']; ?>
                </p>
             </div>
-            <div class="col-lg-3 justify-content-center d-flex">
-                <img src="<?php echo $message_from_deitor_fields['middle_profile_image'];?>" alt="profile">
+            <div class="col-lg-3 col-md-3 col-5 order-2 justify-content-center d-flex">
+                <img src="<?php echo esc_url($message_from_deitor_fields['middle_profile_image']); ?>" alt="<?php echo esc_attr($editor_photo_alt); ?>" loading="lazy">
             </div>
-            <div class="col justify-content-center align-items-center d-flex">
-               <p class="ar">
+            <div class="col-lg col-md-9 col-7 order-1 order-lg-3 justify-content-center align-items-center d-flex message-editor-text-col" data-lang="ar">
+               <p class="ar" lang="ar">
                     <?php echo $message_from_deitor_fields['ar_text']; ?>
                </p>
-            </div>
-        </div>
-        <div class="row d-flex d-lg-none">
-            <div class="col-md-9 col-7 justify-content-center align-items-center d-flex message-editor-mobile-text-holder">
-               <p class="ar message-editor-mobile-text" data-lang="ar">
-                    <?php echo $message_from_deitor_fields['ar_text']; ?>
-               </p>
-               <p class="en message-editor-mobile-text d-none" data-lang="en">
-                    <?php echo $message_from_deitor_fields['en_text']; ?>
-               </p>
-            </div>
-            <div class="col-md-3 col-5 justify-content-center d-flex">
-                <img src="<?php echo $message_from_deitor_fields['middle_profile_image'];?>" alt="profile">
             </div>
         </div>
     </div>
@@ -68,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var switcher = block.querySelector('.message-editor-mobile-lang-switcher');
     var buttons = block.querySelectorAll('.message-editor-mobile-lang-switcher .languages');
-    var texts = block.querySelectorAll('.message-editor-mobile-text');
+    var texts = block.querySelectorAll('.message-editor-text-col');
 
     if (!switcher || !buttons.length || !texts.length) {
         return;
@@ -83,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         texts.forEach(function (text) {
             var isMatch = text.getAttribute('data-lang') === lang;
-            text.classList.toggle('d-none', !isMatch);
+            text.classList.toggle('message-editor-hide-mobile', !isMatch);
         });
     };
 

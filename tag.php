@@ -37,6 +37,14 @@ endif;
                     <h1 class="text-center <?php echo $is_arabic_tag ? 'ar-bold' : 'en-bold'; ?>">
                         <?php echo esc_html($tag_name); ?>
                     </h1>
+                    <?php
+                        // Short intro written in Posts > Tags > Description turns the tag into a hub page.
+                        $tag_intro = term_description($current_tag);
+                        if ($tag_intro) { ?>
+                    <div class="tag-intro mt-3 <?php echo $is_arabic_tag ? 'ar-regular' : 'en-regular'; ?>" dir="<?php echo $is_arabic_tag ? 'rtl' : 'ltr'; ?>">
+                        <?php echo wp_kses_post($tag_intro); ?>
+                    </div>
+                    <?php } ?>
                 </div>
             </div>
         </div>

@@ -12,9 +12,9 @@ $block_two_fields = get_fields();
             <div class="col-12">
                 <a href="<?php echo $block_two_fields['main_link'];?>">
                     <img class="d-md-block d-none w-100" src="<?php echo $block_two_fields['desktop_image']; ?>"
-                        alt="desktop_image">
+                        alt="<?php echo esc_attr(polyblog_image_alt($block_two_fields['desktop_image'], trim(wp_strip_all_tags($block_two_fields['en_title'] . ' | ' . $block_two_fields['ar_title']), ' |'))); ?>">
                     <img class="d-md-none d-block w-100" src="<?php echo $block_two_fields['mobile_image']; ?>"
-                        alt="mobile_image">
+                        alt="<?php echo esc_attr(polyblog_image_alt($block_two_fields['mobile_image'], trim(wp_strip_all_tags($block_two_fields['en_title'] . ' | ' . $block_two_fields['ar_title']), ' |'))); ?>">
                 </a>
             </div>
         </div>

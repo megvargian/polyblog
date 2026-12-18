@@ -29,100 +29,7 @@ $header_fields = get_fields('options');
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link rel="profile" href="http://gmpg.org/xfn/11">
     <link rel="pingback" href="<?php bloginfo('pingback_url'); ?>">
-    <?php
-    // $current_lang = defined('ICL_LANGUAGE_CODE') ? ICL_LANGUAGE_CODE : 'ar';
-    $current_lang = 'en';
-    if ( $current_lang === 'en' ) {
-        $meta_description = 'Deep analytical coverage of Lebanese politics, state sovereignty, and regional security. Expert analysis on governance, geopolitics, and policy impact.';
-        $meta_keywords    = 'Lebanon, Lebanese, politics, news, political, analysis, governance, Middle East, policy, state, sovereignty, security, regional, geopolitics, south, war, government, Joseph Aoun, Nawaf Salam, Nabih Berri, Parliament, beirut, tripoli';
-    } else {
-        $meta_description = 'تغطية تحليلية معمّقة للسياسة اللبنانية، وسيادة الدولة، والأمن الإقليمي. تحليلات متخصصة حول الحوكمة، والجيوسياسة، وتأثير السياسات العامة.';
-        $meta_keywords    = 'لبنان، لبناني، سياسة، أخبار، تحليل سياسي، حوكمة، الشرق الأوسط، سياسات عامة، الدولة، السيادة، الأمن، إقليمي، جيوسياسة، الجنوب، الحرب، الحكومة، جوزيف عون، نواف سلام، نبيه بري، البرلمان، بيروت، طرابلس';
-    }
-    ?>
-    <meta name="description" content="<?php echo esc_attr( $meta_description ); ?>">
-    <meta name="keywords" content="<?php echo esc_attr( $meta_keywords ); ?>">
-
-    <?php
-    // --- Open Graph & Twitter Card meta tags for social media sharing ---
-    $og_site_name    = 'Polyblog Lebanon';
-    $og_url          = esc_url( ( is_ssl() ? 'https' : 'http' ) . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] );
-    $og_type         = 'website';
-    $og_title        = 'Polyblog Lebanon';
-    $og_description  = $meta_description;
-    $og_image        = '';
-    $og_image_width  = '';
-    $og_image_height = '';
-
-    if ( is_singular('post') ) {
-        // Single article page
-        setup_postdata( $GLOBALS['post'] );
-        $og_type        = 'article';
-        $og_url         = get_permalink();
-        $og_title       = get_the_title();
-        $raw_excerpt    = get_the_excerpt();
-        $og_description = $raw_excerpt ? wp_strip_all_tags( $raw_excerpt ) : $meta_description;
-
-        if ( has_post_thumbnail() ) {
-            $thumb      = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
-            $og_image        = $thumb[0];
-            $og_image_width  = $thumb[1];
-            $og_image_height = $thumb[2];
-        }
-    } elseif ( is_singular('authors') ) {
-        // Single author page
-        $og_type        = 'profile';
-        $og_url         = get_permalink();
-        $og_title       = get_the_title();
-        $author_fields  = get_fields();
-        // Use bio fields if available, fall back to site description
-        $bio_en = isset($author_fields['author_bio_en']) ? $author_fields['author_bio_en'] : '';
-        $bio_ar = isset($author_fields['author_bio_ar']) ? $author_fields['author_bio_ar'] : '';
-        $bio    = $bio_en ? $bio_en : ( $bio_ar ? $bio_ar : '' );
-        $og_description = $bio ? wp_strip_all_tags( $bio ) : $meta_description;
-
-        if ( has_post_thumbnail() ) {
-            $thumb           = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
-            $og_image        = $thumb[0];
-            $og_image_width  = $thumb[1];
-            $og_image_height = $thumb[2];
-        }
-    }
-
-    // Fallback: use site logo or first available image
-    if ( ! $og_image ) {
-        $custom_logo_id = get_theme_mod('custom_logo');
-        if ( $custom_logo_id ) {
-            $logo_src = wp_get_attachment_image_src( $custom_logo_id, 'full' );
-            if ( $logo_src ) {
-                $og_image = $logo_src[0];
-            }
-        }
-    }
-    ?>
-
-    <!-- Open Graph / Facebook / WhatsApp -->
-    <meta property="og:type"        content="<?php echo esc_attr( $og_type ); ?>">
-    <meta property="og:url"         content="<?php echo esc_url( $og_url ); ?>">
-    <meta property="og:site_name"   content="<?php echo esc_attr( $og_site_name ); ?>">
-    <meta property="og:title"       content="<?php echo esc_attr( $og_title ); ?>">
-    <meta property="og:description" content="<?php echo esc_attr( $og_description ); ?>">
-    <?php if ( $og_image ) : ?>
-    <meta property="og:image"       content="<?php echo esc_url( $og_image ); ?>">
-    <?php if ( $og_image_width )  : ?><meta property="og:image:width"  content="<?php echo esc_attr( $og_image_width ); ?>"><?php endif; ?>
-    <?php if ( $og_image_height ) : ?><meta property="og:image:height" content="<?php echo esc_attr( $og_image_height ); ?>"><?php endif; ?>
-    <meta property="og:image:alt"   content="<?php echo esc_attr( $og_title ); ?>">
-    <?php endif; ?>
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card"        content="summary_large_image">
-    <meta name="twitter:title"       content="<?php echo esc_attr( $og_title ); ?>">
-    <meta name="twitter:description" content="<?php echo esc_attr( $og_description ); ?>">
-    <?php if ( $og_image ) : ?>
-    <meta name="twitter:image"       content="<?php echo esc_url( $og_image ); ?>">
-    <meta name="twitter:image:alt"   content="<?php echo esc_attr( $og_title ); ?>">
-    <?php endif; ?>
-    <!-- End social meta tags -->
+    <?php // Title, description, canonical, hreflang, share tags and schema come from inc/seo.php via wp_head(). ?>
 
     <?php wp_head(); ?>
 </head>
@@ -131,7 +38,10 @@ $header_fields = get_fields('options');
     <div id="page" class="site main_page_wrapper position-relative">
         <div id="content" class="site-content ">
             <div class="site-title">
-                <a href="http://polybloglb.com/">
+                <?php if (is_front_page()) { ?>
+                <h1 class="visually-hidden">Polyblog Lebanon: independent analysis of Lebanese politics, sovereignty and security | بوليبلوغ لبنان: تحليل مستقل للسياسة اللبنانية والسيادة والأمن</h1>
+                <?php } ?>
+                <a href="<?php echo esc_url(polyblog_root_url()); ?>">
                     <p class="en"><?php echo $header_fields['header_top_headline']['en_text']; ?></p>
                     <div class="white-line d-none d-lg-flex"></div>
                     <p class="ar"><?php echo $header_fields['header_top_headline']['ar_text']; ?></p>
@@ -197,7 +107,7 @@ $header_fields = get_fields('options');
                     <div class="d-flex justify-content-center align-items-center main-side-button">
                         <img class="side-header-arrow"
                             src="<?php echo get_template_directory_uri();?>/inc/assets/icons/side-header-arrow.svg"
-                            alt="side-header-arrow">
+                            alt="" aria-hidden="true">
                     </div>
                     <div class="side-header-menu">
                         <ul>

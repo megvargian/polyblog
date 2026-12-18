@@ -47,7 +47,7 @@ $first_three_articles = array_slice($all_articles, 0, 3);
                                     <?php
                                         if ($translations) {
                                             foreach ($translations as $lang) {
-                                                $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                                                $translated_id = $lang['translated_id'];
                                                 if ($translated_id) {
                                         ?>
                                                 <span class="category <?php echo $lang['code'] . '-regular'; ?>">
@@ -77,7 +77,7 @@ $first_three_articles = array_slice($all_articles, 0, 3);
                                     <?php
                                         if ($translations) {
                                             foreach ($translations as $lang) {
-                                                $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                                                $translated_id = $lang['translated_id'];
                                                 if ($translated_id) {
                                         ?>
                                                 <span class="category <?php echo $lang['code'] . '-regular'; ?>">
@@ -123,7 +123,7 @@ $first_three_articles = array_slice($all_articles, 0, 3);
                                             <?php
                                             if ($translations) {
                                                 foreach ($translations as $lang) {
-                                                    $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                                                    $translated_id = $lang['translated_id'];
                                                     if ($translated_id) {
                                             ?>
                                                     <span class="category <?php echo esc_attr($lang['code'] . '-regular'); ?>">
@@ -153,7 +153,7 @@ $first_three_articles = array_slice($all_articles, 0, 3);
                                             <?php
                                             if ($translations) {
                                                 foreach ($translations as $lang) {
-                                                    $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                                                    $translated_id = $lang['translated_id'];
                                                     if ($translated_id) {
                                             ?>
                                                         <span class="category <?php echo esc_attr($lang['code'] . '-regular'); ?>">

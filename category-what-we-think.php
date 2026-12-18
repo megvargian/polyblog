@@ -98,7 +98,7 @@ $cat_query = new WP_Query(array(
                                             <?php
                                                     if ($languages) {
                                                         foreach ($languages as $lang) {
-                                                            $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                                                            $translated_id = $lang['translated_id'];
                                                             if ($translated_id) {
                                                     ?>
                                             <button class="<?php echo $lang['code'] == 'ar' ? 'arabic' : 'english'; ?>">
@@ -115,7 +115,7 @@ $cat_query = new WP_Query(array(
                                     <div class="row">
                                         <div class="col">
                                             <p class="article-date">
-                                                <?php echo get_the_date('d/m/Y'); ?>
+                                                <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('d/m/Y')); ?></time>
                                             </p>
                                         </div>
                                     </div>
@@ -208,7 +208,7 @@ $cat_query = new WP_Query(array(
                                                     <?php
                                                             if ($languages) {
                                                                 foreach ($languages as $lang) {
-                                                                    $translated_id = apply_filters('wpml_object_id', $post_id, 'post', false, $lang['code']);
+                                                                    $translated_id = $lang['translated_id'];
                                                                     if ($translated_id) {
                                                             ?>
                                                     <button
@@ -226,7 +226,7 @@ $cat_query = new WP_Query(array(
                                             <div class="row">
                                                 <div class="col">
                                                     <p class="article-date">
-                                                        <?php echo get_the_date('d/m/Y'); ?>
+                                                        <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('d/m/Y')); ?></time>
                                                     </p>
                                                 </div>
                                             </div>

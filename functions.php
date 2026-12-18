@@ -130,8 +130,8 @@ function wp_bootstrap_starter_scripts() {
 
     wp_enqueue_style( 'polyblog-swiper', get_template_directory_uri() . '/inc/assets/css/swiper.min.css' );
 
-    wp_enqueue_style( 'polyblog-custom_style', get_template_directory_uri() . '/inc/assets/css/custom_style.css', array(), '1.40' );
-    wp_enqueue_style( 'polyblog-responsive_style', get_template_directory_uri() . '/inc/assets/css/responsive.css', array(), '1.40' );
+    wp_enqueue_style( 'polyblog-custom_style', get_template_directory_uri() . '/inc/assets/css/custom_style.css', array(), '1.41' );
+    wp_enqueue_style( 'polyblog-responsive_style', get_template_directory_uri() . '/inc/assets/css/responsive.css', array(), '1.41' );
 
 
     // Internet Explorer HTML5 support
@@ -584,6 +584,19 @@ function search_authors_load_more() {
 add_action('wp_ajax_search_authors_load_more', 'search_authors_load_more');
 add_action('wp_ajax_nopriv_search_authors_load_more', 'search_authors_load_more');
 
+/**
+ * Alt text for an image stored as a URL in an ACF field: the alt text set in
+ * the Media Library, or $fallback (never the file name or URL).
+ */
+function polyblog_image_alt($url, $fallback = '') {
+    if (!$url || !is_string($url)) {
+        return $fallback;
+    }
+    $attachment_id = attachment_url_to_postid($url);
+    $alt = $attachment_id ? trim((string) get_post_meta($attachment_id, '_wp_attachment_image_alt', true)) : '';
+    return $alt !== '' ? $alt : $fallback;
+}
+
 function trim_words_with_limits($text, $word_limit = 20) {
     $words = wp_trim_words($text, $word_limit, '...');
     return $words;
@@ -598,59 +611,23 @@ function get_language_shortcode() {
 }
 add_shortcode( 'language', 'get_language_shortcode' );
 
+// Language versions of a post, keyed by real language ('ar' / 'en').
+// Uses inc/language.php, so it does not trust WPML's language labels and keeps
+// working once WPML is replaced by the _polyblog_lang / _polyblog_twin_id meta.
 function get_translations($post_id){
     $post_id = (int) $post_id;
-    if (!$post_id) {
+    if (!$post_id || !get_post($post_id)) {
         return array();
     }
 
-    $post = get_post($post_id);
-    if (!$post) {
-        return array();
-    }
-
-    $element_type = 'post_' . $post->post_type;
-    $trid = apply_filters('wpml_element_trid', null, $post_id, $element_type);
-    $current_lang = apply_filters('wpml_current_language', null);
-
-    if (!$trid) {
-        $fallback_code = $current_lang ? $current_lang : 'en';
-        return array(
-            $fallback_code => array(
-                'code' => $fallback_code,
-                'url' => get_permalink($post_id),
-                'translated_id' => $post_id,
-                'active' => 1,
-            ),
-        );
-    }
-
-    $wpml_translations = apply_filters('wpml_get_element_translations', null, $trid, $element_type);
-    if (empty($wpml_translations) || !is_array($wpml_translations)) {
-        $fallback_code = $current_lang ? $current_lang : 'en';
-        return array(
-            $fallback_code => array(
-                'code' => $fallback_code,
-                'url' => get_permalink($post_id),
-                'translated_id' => $post_id,
-                'active' => 1,
-            ),
-        );
-    }
-
+    $current = polyblog_post_lang($post_id);
     $translations = array();
-    foreach ($wpml_translations as $lang_code => $translation) {
-        if (empty($translation->element_id) || $translation->post_status !== 'publish') {
-            continue;
-        }
-
-        $translated_id = (int) $translation->element_id;
-        $raw_url = get_permalink($translated_id);
+    foreach (polyblog_language_versions($post_id) as $lang_code => $translated_id) {
         $translations[$lang_code] = array(
             'code' => $lang_code,
-            'url' => apply_filters('wpml_permalink', $raw_url, $lang_code),
-            'translated_id' => $translated_id,
-            'active' => $current_lang === $lang_code ? 1 : 0,
+            'url' => polyblog_version_url($translated_id),
+            'translated_id' => (int) $translated_id,
+            'active' => $lang_code === $current ? 1 : 0,
         );
     }
 
@@ -713,11 +690,58 @@ function polyblog_get_wpml_post_ids($post_id) {
     return !empty($ids) ? $ids : array($post_id);
 }
 
-// Use one consistent browser title across the site.
-function polyblog_document_title() {
-    return 'Polyblog Lebanon';
+// Language helpers and SEO tags (titles, descriptions, canonical, hreflang, share tags, schema).
+require_once get_template_directory() . '/inc/language.php';
+require_once get_template_directory() . '/inc/seo.php';
+
+/**
+ * Related articles for the end of an article: same language, sharing tags first,
+ * then the same category, then the latest. Skips the article's own copies.
+ */
+function polyblog_related_posts($post_id, $count = 3) {
+    $post_id  = (int) $post_id;
+    $lang     = polyblog_post_lang($post_id);
+    $exclude  = array_merge(array($post_id), array_values(polyblog_language_versions($post_id)));
+    $related  = array();
+    $tag_ids  = wp_get_post_tags($post_id, array('fields' => 'ids'));
+    $cat_ids  = wp_get_post_categories($post_id);
+    $queries  = array();
+    if ($tag_ids) {
+        $queries[] = array('tag__in' => $tag_ids);
+    }
+    if ($cat_ids) {
+        $queries[] = array('category__in' => $cat_ids);
+    }
+    $queries[] = array();
+
+    foreach ($queries as $extra) {
+        if (count($related) >= $count) {
+            break;
+        }
+        $candidates = get_posts(array_merge(array(
+            'post_type'        => 'post',
+            'post_status'      => 'publish',
+            'posts_per_page'   => 30,
+            'post__not_in'     => array_merge($exclude, $related),
+            'orderby'          => 'date',
+            'order'            => 'DESC',
+            'fields'           => 'ids',
+            'suppress_filters' => true, // all languages; filtered below by real language
+            'no_found_rows'    => true,
+        ), $extra));
+        foreach ($candidates as $candidate) {
+            if (count($related) >= $count) {
+                break;
+            }
+            if (polyblog_post_lang($candidate) !== $lang || polyblog_is_duplicate_copy($candidate)) {
+                continue;
+            }
+            $related[] = (int) $candidate;
+        }
+    }
+
+    return $related;
 }
-add_filter( 'pre_get_document_title', 'polyblog_document_title' );
 
 function polyblog_site_name() {
     return 'Polyblog Lebanon';

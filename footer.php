@@ -51,7 +51,7 @@ $is_author_search_page = is_page(293);
                 <div class="col-1 d-flex justify-content-center align-items-center">
                     <button type="submit" class="submit-button">
                         <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/send-icon.svg"
-                            alt="submit-icon">
+                            alt="Submit">
                     </button>
                 </div>
             </div>
@@ -86,7 +86,7 @@ $is_author_search_page = is_page(293);
                                     </li>
                                     <li class="">
                                         <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/facebook-mobile.svg"
-                                            alt="X">
+                                            alt="Facebook">
                                     </li>
                                     <li class="">
                                         <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/X_logo_mobile.svg"
@@ -94,7 +94,7 @@ $is_author_search_page = is_page(293);
                                     </li>
                                     <li class="">
                                         <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/facebook-mobile.svg"
-                                            alt="X">
+                                            alt="Facebook">
                                     </li>
                                 </ul>
                             </div>
@@ -221,11 +221,11 @@ $is_author_search_page = is_page(293);
                                 <?php if($is_author_search_page) {?>
                                 <img class="d-block w-100"
                                     src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/Group-white.svg"
-                                    alt="phone">
+                                    alt="" aria-hidden="true">
                                 <?php } else { ?>
                                 <img class="d-block w-100"
                                     src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/Group.svg"
-                                    alt="phone">
+                                    alt="" aria-hidden="true">
                                 <?php } ?>
                                 <div class="inner-phone">
                                     <p>
@@ -236,10 +236,10 @@ $is_author_search_page = is_page(293);
                                         <a href="<?php echo $footer_social_links['insta_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/instagram_footer_white.svg"
-                                                alt="instagram">
+                                                alt="Instagram">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/instagram_footer_fill_white.svg"
-                                                alt="instagram">
+                                                alt="" aria-hidden="true">
                                         </a>
                                         <a href="<?php echo $footer_social_links['x_url']; ?>">
                                             <img class="w-100 empty"
@@ -247,43 +247,43 @@ $is_author_search_page = is_page(293);
                                                 alt="X">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/twitter_footer_fill_white.svg"
-                                                alt="X">
+                                                alt="" aria-hidden="true">
                                         </a>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <a href="<?php echo $footer_social_links['fb_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/facebook_footer_white.svg"
-                                                alt="facebook">
+                                                alt="Facebook">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/facebook_footer_fill_white.svg"
-                                                alt="facebook">
+                                                alt="" aria-hidden="true">
                                         </a>
                                         <a href="<?php echo $footer_social_links['youtube_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/youtube_footer_white.svg"
-                                                alt="youtube">
+                                                alt="YouTube">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/youtube_footer_fill_white.svg"
-                                                alt="youtube">
+                                                alt="" aria-hidden="true">
                                         </a>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <a href="<?php echo $footer_social_links['linkedin_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/linkedin_footer_white.svg"
-                                                alt="linkedin">
+                                                alt="LinkedIn">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/linkedin_footer_fill_white.svg"
-                                                alt="linkedin">
+                                                alt="" aria-hidden="true">
                                         </a>
                                         <a href="<?php echo $footer_social_links['tiktok_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/tiktok_footer_white.svg"
-                                                alt="tiktok">
+                                                alt="TikTok">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/tiktok_footer_fill_white.svg"
-                                                alt="tiktok">
+                                                alt="" aria-hidden="true">
                                         </a>
                                     </div>
                                     <?php } else { ?>
@@ -291,10 +291,10 @@ $is_author_search_page = is_page(293);
                                         <a href="<?php echo $footer_social_links['insta_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/instagram_footer.svg"
-                                                alt="instagram">
+                                                alt="Instagram">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/instagram_footer_fill.svg"
-                                                alt="instagram">
+                                                alt="" aria-hidden="true">
                                         </a>
                                         <a href="<?php echo $footer_social_links['x_url']; ?>">
                                             <img class="w-100 empty"
@@ -302,43 +302,43 @@ $is_author_search_page = is_page(293);
                                                 alt="X">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/twitter_footer_fill.svg"
-                                                alt="X">
+                                                alt="" aria-hidden="true">
                                         </a>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <a href="<?php echo $footer_social_links['fb_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/facebook_footer.svg"
-                                                alt="facebook">
+                                                alt="Facebook">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/facebook_footer_fill.svg"
-                                                alt="facebook">
+                                                alt="" aria-hidden="true">
                                         </a>
                                         <a href="<?php echo $footer_social_links['youtube_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/youtube_footer.svg"
-                                                alt="youtube">
+                                                alt="YouTube">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/youtube_footer_fill.svg"
-                                                alt="youtube">
+                                                alt="" aria-hidden="true">
                                         </a>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <a href="<?php echo $footer_social_links['linkedin_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/linkedin_footer.svg"
-                                                alt="linkedin">
+                                                alt="LinkedIn">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/linkedin_footer_fill.svg"
-                                                alt="linkedin">
+                                                alt="" aria-hidden="true">
                                         </a>
                                         <a href="<?php echo $footer_social_links['tiktok_url']; ?>">
                                             <img class="w-100 empty"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/tiktok_footer.svg"
-                                                alt="tiktok">
+                                                alt="TikTok">
                                             <img class="w-100 fill"
                                                 src="<?php echo get_template_directory_uri(); ?>/inc/assets/icons/tiktok_footer_fill.svg"
-                                                alt="tiktok">
+                                                alt="" aria-hidden="true">
                                         </a>
                                     </div>
                                     <?php } ?>
@@ -373,7 +373,7 @@ $is_author_search_page = is_page(293);
                                     data-bs-target="#<?php echo strtolower(str_replace(' ', '-', $menu_item['footer_item']['en_text']));?>">
                                     <img class="heart"
                                         src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/heart-green.svg"
-                                        alt="heart-donate">
+                                        alt="" aria-hidden="true">
                                     <?php echo $menu_item['footer_item']['en_text']; ?>
                                 </button>
                                 <?php } else { ?>
@@ -381,7 +381,7 @@ $is_author_search_page = is_page(293);
                                     href="<?php echo $menu_item['footer_item']['url']; ?>">
                                     <img class="heart"
                                         src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/heart-green.svg"
-                                        alt="heart-donate">
+                                        alt="" aria-hidden="true">
                                     <?php echo $menu_item['footer_item']['en_text']; ?>
                                 </a>
                                 <?php }} ?>
@@ -414,7 +414,7 @@ $is_author_search_page = is_page(293);
                                 data-bs-target="#<?php echo strtolower(str_replace(' ', '-', $menu_item['footer_item']['en_text']));?>">
                                 <img class="heart"
                                     src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/heart-green.svg"
-                                    alt="heart-donate">
+                                    alt="" aria-hidden="true">
                                 <?php echo $menu_item['footer_item']['en_text']; ?>
                             </button>
                             <?php } else { ?>
@@ -422,7 +422,7 @@ $is_author_search_page = is_page(293);
                                 href="<?php echo $menu_item['footer_item']['url']; ?>">
                                 <img class="heart"
                                     src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/heart-green.svg"
-                                    alt="heart-donate">
+                                    alt="" aria-hidden="true">
                                 <?php echo $menu_item['footer_item']['en_text']; ?>
                             </a>
                             <?php }} ?>
@@ -447,7 +447,7 @@ $is_author_search_page = is_page(293);
                     aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <?php echo $menu_item['footer_item']['pop_up_text'];?>
+                <?php echo polyblog_demote_headings($menu_item['footer_item']['pop_up_text']); ?>
             </div>
         </div>
     </div>

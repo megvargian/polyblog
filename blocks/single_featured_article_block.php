@@ -41,7 +41,7 @@ if ($featured_articles): ?>
                                     $translations = get_translations($article);
                                     if ($translations) {
                                         foreach ($translations as $lang) {
-                                            $translated_id = apply_filters('wpml_object_id', $article, 'post', false, $lang['code']);
+                                            $translated_id = $lang['translated_id'];
                                             if ($translated_id) {
                                     ?>
                             <span class="category">
@@ -118,7 +118,7 @@ if ($featured_articles): ?>
                                 <?php
                                         if ($translations) {
                                             foreach ($translations as $lang) {
-                                                $translated_id = apply_filters('wpml_object_id', $article, 'post', false, $lang['code']);
+                                                $translated_id = $lang['translated_id'];
                                                 if ($translated_id) {
                                         ?>
                                 <span class="category mx-1">

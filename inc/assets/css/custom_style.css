@@ -2777,3 +2777,57 @@ input:focus:-ms-input-placeholder, textarea:focus:-ms-input-placeholder {
   transform: translate(-50%, -50%) scale(1.15);
   opacity: 1;
 }
+/* ---- SEO pass (Dec 2026) ---- */
+/* Footer pop-up slogans: were <h1>, now styled paragraphs (one real H1 per page). */
+.custom-modal .modal-body .modal-slogan {
+  margin: 0;
+  color: inherit;
+}
+/* Message from the editor: one copy of each text; mobile shows the chosen language. */
+@media (max-width: 991.98px) {
+  .message-for-editor-section .message-editor-hide-mobile {
+    display: none !important;
+  }
+}
+/* Tag hub intro */
+.tag-intro {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.1rem;
+}
+/* Related articles at the end of an article */
+.single-post-container .related-articles .related-articles-title {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+.single-post-container .related-articles .related-article-card {
+  display: block;
+  height: 100%;
+  background-color: #676767;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.3s ease-in-out;
+}
+.single-post-container .related-articles .related-article-card:hover {
+  opacity: 0.8;
+}
+.single-post-container .related-articles .related-article-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.single-post-container .related-articles .related-article-title {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  padding: 0.75rem 1rem 0.25rem;
+  margin: 0;
+}
+.single-post-container .related-articles .related-article-card time {
+  display: block;
+  font-size: 0.8rem;
+  padding: 0 1rem 0.75rem;
+}
