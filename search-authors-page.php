@@ -56,7 +56,7 @@ $search_authors_fields = get_fields();
                     <div>
                         <img class="d-block w-100" src="<?php echo get_the_post_thumbnail_url($author_id); ?>"
                             alt="<?php echo $get_title; ?>">
-                        <h4 class="ar-bold pt-2"><?php echo $ar_title; ?></h4>
+                        <h4 class="ar-bold pt-2 pb-4"><?php echo $ar_title; ?></h4>
                         <?php if($tags){?>
                         <p class="ar-regular">
                             <?php
@@ -91,7 +91,7 @@ $search_authors_fields = get_fields();
                         <div>
                             <img class="d-block w-100" src="<?php echo get_the_post_thumbnail_url($author_id); ?>"
                                 alt="<?php echo esc_attr($get_title); ?>">
-                            <h4 class="ar-bold pt-2"><?php echo esc_html($ar_title); ?></h4>
+                            <h4 class="ar-bold pt-2 pb-4"><?php echo esc_html($ar_title); ?></h4>
                             <?php if($tags){?>
                             <p class="ar-regular">
                                 <?php
